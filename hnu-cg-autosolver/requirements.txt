@@ -1,0 +1,3 @@
+# 本项目只依赖 Playwright；配置解析与 LLM HTTP 调用均使用 Python 标准库，
+# 这样在校园网/国内网络下不需要额外 pip 源。
+playwright>=1.40,<2.0
