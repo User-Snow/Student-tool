@@ -1,0 +1,4 @@
+playwright>=1.44.0
+PyYAML>=6.0.1
+requests>=2.31.0
+pycryptodome>=3.20.0

@@ -1,0 +1,46 @@
+# 智慧树（知到）配置模板
+# 复制到工作目录的 zhihuishu.yaml 后修改
+
+user_data_dir: "./profiles/zhihuishu"
+headless: true
+
+# ---- 播放 ----
+# 倍速：2.0 常用，1.5 更稳；>2.0 部分课程判异常
+rate: 2.0
+mute: true
+# 主动进全屏（智慧树非全屏常常不计时长）
+fullscreen: true
+# 焦点模拟（CDP），无头模式必开，关掉基本不计时
+focus_emulation: true
+# 单集最长等待（分钟）
+video_timeout_minutes: 120
+# 单门课总时长上限（小时）
+course_timeout_hours: 10
+# 任务间隔随机区间（秒）
+task_gap: [1.5, 4.0]
+
+# ---- 范围 ----
+# 只跑课程名含这些关键字的课；空=全部
+course_whitelist: []
+course_blacklist: []
+# 每门课最多跑几集，0=全部（试水设 2）
+max_items: 0
+
+# ---- 安全阀 ----
+# 每天最多学习分钟数，到点自动停
+daily_minutes: 360
+# 同一集连续失败几次后放弃
+max_retries: 3
+
+# ---- 弹题 ----
+# true = 不自动答弹题（弹题不答会卡住，建议 false 并配题库）
+skip_quiz: true
+quiz_bank: "./quiz_bank.json"
+
+# ---- 存储 ----
+state_file: "./zhihuishu.state.json"
+log_dir: "./logs"
+
+# 自动抓课程列表失败时手填：
+courses: []
+#  - {name: "大学生心理健康", courseId: "1234567", recruitId: "2345678"}

@@ -1,0 +1,58 @@
+# 学习通（超星）配置模板
+# 复制到工作目录的 chaoxing.yaml 后修改
+
+user_data_dir: "./profiles/chaoxing"
+headless: true
+
+# ---- 播放 ----
+# 倍速：1.5~2.0 稳，>2.5 有被判异常学习行为的风险
+speed: 1.8
+mute: true
+# 文档/PPT 类任务点停留秒数
+scroll_doc_seconds: 20
+# 翻页型 PPT：滚到底后按 PageDown（有些 PPT 必须翻页才计入时长）
+pdf_flip: true
+# 单个任务点最长等待（分钟）
+task_timeout_minutes: 90
+# 任务点之间的随机间隔（秒），避免机械节奏
+task_gap: [1.5, 4.0]
+
+# ---- 范围 ----
+# 只跑课程名含这些关键字的课；空列表=全部
+course_whitelist: []
+# 跳过这些课程
+course_blacklist: ["已修完"]
+# 每门课最多跑几节，0=全部（试水时设 2~3）
+max_chapters: 0
+
+# ---- 安全阀 ----
+# 每天最多学习多少分钟，到点自动停（state.json 里累计）
+daily_minutes: 360
+# 同一任务点连续失败几次后放弃
+max_retries: 3
+
+# ---- 测验 ----
+# true = 不碰测验/作业/讨论类任务点
+skip_quiz: true
+# 题库（skip_quiz: false 或 quiz_enabled: true 时生效），格式见 README
+quiz_bank: "./quiz_bank.json"
+
+# ---- 章节测验自动答题（v3 新增）----
+# 总开关。默认关。开启后测验类任务点会走答题流程
+quiz_enabled: false
+# matched = 只填题库命中的题，未命中留空
+# all     = 未命中的也兜底选 A（分数有风险）
+quiz_mode: matched
+# 填完点「暂时保存」
+quiz_save: true
+# 是否点「提交」。默认 false —— 只填不交，你自己检查后再交
+quiz_submit: false
+
+# ---- 网络 ----
+# 视频 CDN 镜像：cldisk 部分节点会截断响应，改到 s1.cldisk.com；留空 = 不改写
+cdn_mirror: "s1.cldisk.com"
+
+# ---- 存储 ----
+state_file: "./chaoxing.state.json"
+log_dir: "./logs"
+

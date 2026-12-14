@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xxt-zhs-guard"
+version = "0.1.0"
+description = "Playwright helpers for Chaoxing (学习通) and Zhihuishu (智慧树) course task points"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["chaoxing", "zhihuishu", "playwright", "study"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+    "playwright>=1.44.0",
+    "PyYAML>=6.0.1",
+    "requests>=2.31.0",
+    "pycryptodome>=3.20.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+chaoxing-guard = "study_guard.chaoxing.cli:main"
+zhihuishu-guard = "study_guard.zhihuishu.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
